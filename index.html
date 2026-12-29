@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dennis Buchleitner — Poet, Kulturbygger &amp; CEO'ens Hemmelige Taleskriver</title>
+  <meta name="description" content="Dennis Von Buchleitner Johansen er en af Danmarks bedste workshop-holdere, spoken word-poet og taleskriver. Han forvandler strategipapirer til kultur, ejerskab og gåsehud." />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Editorial Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Stage Spotlight Cursor Glow (Dark Sections) -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Dennis Buchleitner forside">
+        <span class="brand__dot"></span>
+        <span class="brand__name">Dennis Buchleitner</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Hovednavigation">
+        <a href="#kernen" class="main-nav__link">Kernen</a>
+        <a href="#vaerktoejerne" class="main-nav__link">Værktøjerne</a>
+        <a href="#beviset" class="main-nav__link">Beviset</a>
+        <a href="#manifestet" class="main-nav__link">Manifestet</a>
+        <a href="#om-dennis" class="main-nav__link">Om Dennis</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="lang-pill" title="Workshops og shows på dansk og engelsk">DA / EN</span>
+        <a href="#kontakt" class="btn btn--gold btn--sm magnetic">Book en samtale</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Åbn menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <a href="#kernen" class="mobile-menu__link">01 — Kernen</a>
+      <a href="#vaerktoejerne" class="mobile-menu__link">02 — Værktøjerne</a>
+      <a href="#beviset" class="mobile-menu__link">03 — Beviset</a>
+      <a href="#manifestet" class="mobile-menu__link">04 — Manifestet</a>
+      <a href="#om-dennis" class="mobile-menu__link">05 — Om Dennis</a>
+      <a href="#kontakt" class="btn btn--gold btn--lg">Lad os finde jeres sjæl</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION — FULL-BLEED EDITORIAL STAGE
+         ========================================================= -->
+    <section class="hero section--dark">
+      <div class="hero__ambient" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow reveal-hero" style="--d: 0.05s">
+            <span class="eyebrow__pulse"></span>
+            <span>POET · KULTURBYGGER · HEMMELIG TALESKRIVER</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="line-mask"><span class="line-reveal" style="--d: 0.14s">Hvis jeres vision</span></span>
+            <span class="line-mask"><span class="line-reveal" style="--d: 0.24s">ikke giver <em class="text-gold">gåsehud</em>,</span></span>
+            <span class="line-mask"><span class="line-reveal" style="--d: 0.34s">er den bare en PDF.</span></span>
+          </h1>
+
+          <p class="hero__subtitle reveal-hero" style="--d: 0.48s">
+            Hvad sker der, når bestyrelseslokalet møder poesien? Dennis Buchleitner er den menneskelige poet, der forvandler jeres strategipapirer til emotionel slagkraft — og gør jeres budskab <strong>nemt at elske, let at forstå og umuligt at ignorere</strong>.
+          </p>
+
+          <div class="hero__ctas reveal-hero" style="--d: 0.6s">
+            <a href="#kontakt" class="btn btn--gold btn--lg magnetic">
+              <span>Lad os finde jeres sjæl</span>
+              <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#vaerktoejerne" class="btn btn--ghost btn--lg magnetic">
+              <span>Mød den hemmelige taleskriver</span>
+            </a>
+          </div>
+
+          <div class="hero__footnote reveal-hero" style="--d: 0.72s">
+            <div class="hero__stat-mini">
+              <strong>15+ år</strong>
+              <span>på scenen &amp; i erhvervslivet</span>
+            </div>
+            <div class="hero__divider" aria-hidden="true"></div>
+            <div class="hero__stat-mini">
+              <strong>300+ shows</strong>
+              <span>&amp; workshops på dansk og engelsk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal-hero" style="--d: 0.28s">
+          <div class="hero__frame" data-parallax="0.06">
+            <img
+              src="images/dennis-hero-stage.webp"
+              alt="Dennis Buchleitner på scenen med mikrofon i fløjlsjakke og varmt smil"
+              class="hero__img"
+              width="1536"
+              height="2048"
+            />
+            <div class="hero__frame-vignette" aria-hidden="true"></div>
+
+            <div class="hero__floating-card">
+              <span class="mono-tag">ESSENSEN</span>
+              <p class="hero__floating-quote">“Nemt at elske, svært at forklare — indtil ordene rammer rent.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Marquee Strip -->
+      <div class="marquee" aria-label="Nøgleord">
+        <div class="marquee__track">
+          <span>FORANKRE VÆRDIER I MEDARBEJDERGRUPPEN</span>
+          <span class="marquee__sep">✦</span>
+          <span>SPOKEN WORD POESI</span>
+          <span class="marquee__sep">✦</span>
+          <span>CEO’ENS HEMMELIGE TALESKRIVER</span>
+          <span class="marquee__sep">✦</span>
+          <span>KULTURBYGGEREN</span>
+          <span class="marquee__sep">✦</span>
+          <span>FYSISKE WORKSHOPS FOR HELE ORGANISATIONEN</span>
+          <span class="marquee__sep">✦</span>
+          <span>DANSK &amp; ENGELSK</span>
+          <span class="marquee__sep">✦</span>
+          <!-- Duplicate for seamless loop -->
+          <span>FORANKRE VÆRDIER I MEDARBEJDERGRUPPEN</span>
+          <span class="marquee__sep">✦</span>
+          <span>SPOKEN WORD POESI</span>
+          <span class="marquee__sep">✦</span>
+          <span>CEO’ENS HEMMELIGE TALESKRIVER</span>
+          <span class="marquee__sep">✦</span>
+          <span>KULTURBYGGEREN</span>
+          <span class="marquee__sep">✦</span>
+          <span>FYSISKE WORKSHOPS FOR HELE ORGANISATIONEN</span>
+          <span class="marquee__sep">✦</span>
+          <span>DANSK &amp; ENGELSK</span>
+          <span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 1: KERNEN — THE BURNING PLATFORM (WARM PAPER)
+         ========================================================= -->
+    <section id="kernen" class="section section--paper">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label">01 // KERNEN — HVORFOR EN POET LIGE NU?</span>
+          <h2 class="display-h2">
+            Giv jeres virksomhed en sjæl —<br />
+            <em>før algoritmerne tager den.</em>
+          </h2>
+        </div>
+
+        <div class="kernen__grid">
+          <div class="kernen__story reveal">
+            <p class="lead-p">
+              Virksomheder er bygget af mennesker. Det skal sproget også være.
+            </p>
+            <p>
+              Lad os være ærlige: Lige nu drukner dansk erhvervsliv i AI-skrevne strategier og buzzwords, som ingen husker, når de lukker deres laptop. Alt for ofte holder bestyrelsen en dejlig weekend og kommer hjem med tomme, klichéfyldte værdiord som <em>“integritet”</em> og <em>“agilitet”</em>, som ingen medarbejder kan spejle sig i på en almindelig tirsdag.
+            </p>
+            <p>
+              <strong>Det er her, poeten træder ind.</strong>
+            </p>
+            <p>
+              Jeg er ikke en managementkonsulent med endnu et framework. En poet forstår det, som regneark ofte misser: <strong>det erkendelsesmæssige potentiale i sproget</strong>. Med poesi, humor og retorik som radikale, strategiske værktøjer fjerner vi klichéerne og oversætter jeres kompleksitet til billeder, der rammer rent i hjertet — både for medarbejderne og for verden udenfor.
+            </p>
+            <blockquote class="inline-pullquote">
+              “Når medarbejderne selv får sprog for visionen, begynder de af sig selv at bygge kulturen.”
+            </blockquote>
+          </div>
+
+          <div class="kernen__media reveal" style="--delay: 0.15s">
+            <figure class="editorial-figure">
+              <div class="editorial-figure__img-wrap">
+                <img
+                  src="images/dennis-library-bw.jpg"
+                  alt="Dennis Buchleitner taler engageret foran bogreoler"
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                />
+              </div>
+              <figcaption class="editorial-figure__caption">
+                <span class="mono-tag">SPROGETS URKRAFT</span>
+                <span>Fra støvede strategipapirer til levende fælles ejerskab.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDGET: MODGIFTEN TIL CORPORATE KLICHÉER -->
+        <div class="translator reveal" id="modgiften">
+          <div class="translator__header">
+            <div>
+              <span class="mono-label">INTERAKTIV FORSMAG // MODGIFTEN TIL CORPORATE KLICHÉER</span>
+              <h3 class="translator__title">Hvad sker der, når vi oversætter jeres værdiord til menneskesprog?</h3>
+            </div>
+            <div class="translator__tabs" role="tablist" aria-label="Vælg corporate buzzword">
+              <button class="buzz-tab is-active" role="tab" aria-selected="true" data-word="integritet">“Integritet”</button>
+              <button class="buzz-tab" role="tab" aria-selected="false" data-word="agilitet">“Agilitet”</button>
+              <button class="buzz-tab" role="tab" aria-selected="false" data-word="innovation">“Innovation”</button>
+              <button class="buzz-tab" role="tab" aria-selected="false" data-word="synergi">“Synergi”</button>
+            </div>
+          </div>
+
+          <div class="translator__compare">
+            <div class="compare-card compare-card--pdf">
+              <div class="compare-card__top">
+                <span class="status-dot status-dot--muted"></span>
+                <span class="mono-tag">STRATEGI_FINAL_V4.PDF</span>
+              </div>
+              <p class="compare-card__text" id="pdfText">
+                “Vi udviser høj integritet i alle stakeholder-relationer og efterlever vores etiske compliance-rammeværk på tværs af værdikæden.”
+              </p>
+              <span class="compare-card__verdict">Reaktion på en tirsdag kl. 09:14: Blankt blik.</span>
+            </div>
+
+            <div class="translator__arrow" aria-hidden="true">
+              <span>→</span>
+            </div>
+
+            <div class="compare-card compare-card--poetry">
+              <div class="compare-card__top">
+                <span class="status-dot status-dot--gold"></span>
+                <span class="mono-tag">EFTER WORKSHOP MED DENNIS</span>
+              </div>
+              <p class="compare-card__poem" id="poetryText">
+                “Vi siger det samme, når døren er lukket,<br />
+                som når hele salen klapper —<br />
+                og vi rækker hånden op, før korthuset vælter.”
+              </p>
+              <span class="compare-card__verdict compare-card__verdict--gold">Reaktion i rummet: Smil, nik — og ejerskab.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 2: VÆRKTØJERNE — SERVICES (DARK STAGE)
+         ========================================================= -->
+    <section id="vaerktoejerne" class="section section--dark">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="mono-label mono-label--gold">02 // VÆRKTØJERNE — MAGIEN I PRAKSIS</span>
+            <h2 class="display-h2">
+              Jeres medarbejdere keder sig på strategidagen.<br />
+              <em class="text-gold">Lad os ændre det.</em>
+            </h2>
+          </div>
+          <p class="section-header__aside">
+            Glem passiv lytning og 94 slides. Her er de tre strategiske formater, der vækker organisationen til live og gør jeres budskab umuligt at overhøre.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card reveal" style="--delay: 0.05s">
+            <div class="service-card__top">
+              <span class="service-card__num">01</span>
+              <span class="service-card__badge">Fysisk · Hele organisationen · DA / EN</span>
+            </div>
+            <h3 class="service-card__title">Workshoppen:<br /><em>Fra ord på væggen til blod i årerne</em></h3>
+            <p class="service-card__desc">
+              En af Danmarks mest medrivende workshops, der vender den traditionelle strategidag på hovedet. Gennem kreative skriveøvelser og erkendelsesmæssige nedslag bryder vi jeres hverdag ned og bygger den op igen — med medarbejdernes egne ord.
+            </p>
+            <div class="service-card__effect">
+              <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
+              <p>Demokratisk kulturbygning, massivt engagement og ægte ejerskab, fordi medarbejderne selv har fundet frem til værdierne.</p>
+            </div>
+            <a href="#kontakt" class="service-card__link" data-preselect="Workshop for hele organisationen">
+              <span>Book en workshop</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card service-card--featured reveal" style="--delay: 0.14s">
+            <div class="service-card__top">
+              <span class="service-card__num">02</span>
+              <span class="service-card__badge">Tekst &amp; Live Performance</span>
+            </div>
+            <h3 class="service-card__title">Spoken Word Poesi:<br /><em>Virksomhedens sjæl på vers</em></h3>
+            <p class="service-card__desc">
+              Hvordan lyder jeres virksomhed, hvis den ikke må bruge fagtermer? Dennis ekstraherer poesien ud af jeres komplekse visioner og skriver og fremfører Spoken Word på vegne af virksomheden — så også folk udenfor forstår, hvorfor I findes.
+            </p>
+            <div class="service-card__effect">
+              <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
+              <p>Et emotionelt impactfuldt budskab i en underholdende, relaterbar form — der tiltrækker både kunder og kommende talenter.</p>
+            </div>
+            <a href="#kontakt" class="service-card__link" data-preselect="Spoken Word Poesi">
+              <span>Få jeres historie på vers</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card reveal" style="--delay: 0.23s">
+            <div class="service-card__top">
+              <span class="service-card__num">03</span>
+              <span class="service-card__badge">1:1 Fortrolig Rådgivning</span>
+            </div>
+            <h3 class="service-card__title">CEO’ens Hemmelige<br /><em>Taleskriver</em></h3>
+            <p class="service-card__desc">
+              Bag de taler, som hele organisationen husker, står ofte en, der forstår spændingsfeltet mellem autoritet, humor og menneskelighed. Dennis er direktørens diskrete våben og retoriske sparringspartner.
+            </p>
+            <div class="service-card__effect">
+              <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
+              <p>Taler, der ikke bare informerer, men transformerer rummet og positionerer ledelsen som ægte, lyttende og visionær.</p>
+            </div>
+            <a href="#kontakt" class="service-card__link" data-preselect="CEO'ens Hemmelige Taleskriver">
+              <span>Tal fortroligt med Dennis</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KINETIC POETIC INTERLUDE — SCROLL-ILLUMINATED MANIFESTO
+         ========================================================= -->
+    <section class="interlude section--dark">
+      <div class="interlude__bg" data-parallax="0.08">
+        <img
+          src="images/dennis-live-action.jpg"
+          alt="Dennis Buchleitner i fuld energi på scenen foran et begejstret publikum"
+          loading="lazy"
+          width="2048"
+          height="2048"
+        />
+        <div class="interlude__scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container interlude__content">
+        <span class="mono-label mono-label--gold">LIVE ENERGI · 300+ SHOWS</span>
+        <p class="kinetic-quote" id="kineticQuote">
+          <span class="kq-line">Kultur bygges ikke på en strategidag i bestyrelsen.</span>
+          <span class="kq-line">Den bygges, når medarbejderne selv får sprog for den —</span>
+          <span class="kq-line">med humor, demokrati, hjerte og passion.</span>
+          <span class="kq-line text-gold">Menneskelighed kan ikke prompt-genereres.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 3: BEVISET — CASES (WARM PAPER)
+         ========================================================= -->
+    <section id="beviset" class="section section--paper">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label">03 // BEVISET — NÅR ORD FORANDRER VIRKELIGHEDEN</span>
+          <h2 class="display-h2">
+            Når poesien rammer <em>virkeligheden</em>.
+          </h2>
+        </div>
+
+        <div class="cases-stack">
+          <!-- Case 1: Sparrow -->
+          <article class="case-row reveal">
+            <div class="case-row__visual">
+              <div class="poem-artifact">
+                <div class="poem-artifact__meta">
+                  <span class="mono-tag mono-tag--gold">CASE 01 // SPARROW</span>
+                  <span class="mono-tag">MICROCHIPS · KULTURDAG</span>
+                </div>
+                <div class="poem-artifact__body">
+                  <span class="poem-artifact__label">UDDRAG AF PROCESSEN</span>
+                  <p class="poem-artifact__verse">
+                    “Fra silicium og skærme<br />
+                    til kaffekoppen klokken otte —<br />
+                    en hel virksomheds hverdag<br />
+                    samlet i ét fælles digt.”
+                  </p>
+                </div>
+                <div class="poem-artifact__footer">
+                  <span class="poem-artifact__quote">“Dette var en dag, vi stadig taler om i Sparrow.”</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-row__content">
+              <span class="case-tag">Tech Startup · Kulturworkshop · Kollektivt Digt</span>
+              <h3 class="case-title">Da microchips fik et hjerte: <em>Sparrow</em></h3>
+              <p>
+                Den nystartede microchip-virksomhed Sparrow havde brug for et kulturelt kompas fra bunden. Frem for at hyre et bureau til at opfinde pæne ord på et kontor, brugte hele virksomheden en dag sammen med Dennis.
+              </p>
+              <p>
+                Gennem skriveøvelser beskrev medarbejderne deres egen arbejdsdag. Langsomt voksede fælles billeder, intern humor og oversete referencer frem — og smeltede sammen til et kollektivt digt skabt af deres egne ord.
+              </p>
+              <div class="case-outcome">
+                <strong>Resultatet:</strong> Et levende værdigrundlag med 100 % ejerskab — og en fælles oplevelse, som teamet stadig refererer til i hverdagen.
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2: H.C. Andersen & Fagforenings-fusionen -->
+          <article class="case-row case-row--reverse reveal">
+            <div class="case-row__visual">
+              <figure class="case-illustration">
+                <img
+                  src="images/dennis-illustration.jpg"
+                  alt="Kunstnerisk akvarelillustration af Dennis Buchleitner på scenen i rampelyset"
+                  loading="lazy"
+                  width="960"
+                  height="960"
+                />
+                <figcaption>
+                  <span class="mono-tag">CASE 02 // FAGFORENINGS-FUSION</span>
+                  <span>Værdiordet “Opfindsomhed” fortalt som eventyr</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="case-row__content">
+              <span class="case-tag">Fusion · Værdiord: Opfindsomhed · Hel Forestilling</span>
+              <h3 class="case-title">H.C. Andersen og <em>Fagforenings-Fusionen</em></h3>
+              <p>
+                Hvordan forener man to store, stolte fagforeninger til én uden at tabe sjælen undervejs? Når kulturer smelter sammen, er skepsis og modstand ofte den største barriere.
+              </p>
+              <p>
+                Dennis tog udgangspunkt i deres nye fælles værdiord — <strong>Opfindsomhed</strong> — og skrev en hel teater- og spoken word-forestilling bygget over H.C. Andersens eventyr. Gennem fiktionen, humoren og poesien så medlemmerne deres egen fremtid spille sig ud for øjnene af dem.
+              </p>
+              <div class="case-outcome">
+                <strong>Resultatet:</strong> De nye værdier blev pludselig håndgribelige — og usikkerheden blev vendt til fælles forståelse og begejstring.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 4: MANIFESTET — FORMÅL, VISION & MISSION (DARK)
+         ========================================================= -->
+    <section id="manifestet" class="section section--charcoal">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-label mono-label--gold">04 // MANIFESTET</span>
+          <h2 class="display-h2">
+            Sprog som strategisk <em class="text-gold">urkraft</em>.
+          </h2>
+        </div>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-item reveal" style="--delay: 0.05s">
+            <span class="manifesto-item__num">I.</span>
+            <h3 class="manifesto-item__title">Formål <span>(Purpose)</span></h3>
+            <p>
+              At bygge bro mellem ledelsens ambitioner og medarbejdernes virkelighed — ved at genoplive den menneskelige forbindelse i dansk erhvervsliv gennem poesi, humor og hjerte.
+            </p>
+          </div>
+
+          <div class="manifesto-item reveal" style="--delay: 0.14s">
+            <span class="manifesto-item__num">II.</span>
+            <h3 class="manifesto-item__title">Vision</h3>
+            <p>
+              En fremtid, hvor virksomhedskultur er et levende fællesskab frem for ord på en væg — og hvor ingen medarbejder nogensinde igen skal læse en tom, klichéfyldt mission-statement uden at mærke noget.
+            </p>
+          </div>
+
+          <div class="manifesto-item reveal" style="--delay: 0.23s">
+            <span class="manifesto-item__num">III.</span>
+            <h3 class="manifesto-item__title">Mission</h3>
+            <p>
+              Gennem fysiske workshops, spoken word poesi og strategisk taleskrivning ekstraherer vi essensen af organisationer, så kompleksitet forvandles til underholdende, relaterbar virkelighed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 5: HVORFOR DENNIS + GALLERI + TESTIMONIALS (PAPER)
+         ========================================================= -->
+    <section id="om-dennis" class="section section--paper">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-portrait reveal">
+            <div class="about-portrait__frame">
+              <img
+                src="images/dennis-portrait-blue-hd.jpg"
+                onerror="this.onerror=null;this.src='images/dennis-portrait-blue.jpg';"
+                alt="Portræt af Dennis Von Buchleitner Johansen i kongeblå mønstret jakke med et varmt smil"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-stats">
+              <div class="stat-box">
+                <span class="stat-box__num" data-count="15">15</span><span class="stat-box__plus">+</span>
+                <span class="stat-box__label">Års erfaring</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num" data-count="300">300</span><span class="stat-box__plus">+</span>
+                <span class="stat-box__label">Shows &amp; workshops</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">2</span>
+                <span class="stat-box__label">Sprog (DA / EN)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy reveal" style="--delay: 0.12s">
+            <span class="mono-label">05 // HVORFOR DENNIS BUCHLEITNER?</span>
+            <h2 class="display-h2">
+              Mennesket bag <em>mikrofonen</em>.
+            </h2>
+            <p class="lead-p">
+              Dennis Von Buchleitner Johansen forener scenekunstnerens nærvær med strategens blik for det, der faktisk samler mennesker.
+            </p>
+
+            <ul class="why-list">
+              <li>
+                <span class="why-list__num">01</span>
+                <div>
+                  <h4>Poeten med forretningsforståelse</h4>
+                  <p>Ekstraherer essensen af jeres firma og oversætter den til fortællinger, som både bestyrelsen, medarbejderne og omverdenen kan mærke.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-list__num">02</span>
+                <div>
+                  <h4>15 års scene-erfaring &amp; 300+ shows</h4>
+                  <p>Han ved præcis, hvordan man fanger et rum — fra 15 ledere til 500 medarbejdere — skaber ægte grin og efterlader plads til refleksion.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-list__num">03</span>
+                <div>
+                  <h4>Kulturbyggeren</h4>
+                  <p>Han forankrer ikke bare strategier ovenfra — han skaber rum for demokratisk deltagelse, forståelse og stolthed i hele organisationen.</p>
+                </div>
+              </li>
+              <li>
+                <span class="why-list__num">04</span>
+                <div>
+                  <h4>Tilgængelig for alle — på dansk &amp; engelsk</h4>
+                  <p>Uanset om I er en international tech-startup eller en dansk medlemsorganisation, møder Dennis alle i øjenhøjde uden elitært sprog.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Stage & Media Strip -->
+        <div class="stage-strip reveal">
+          <figure class="stage-strip__card stage-strip__card--wide">
+            <img src="images/dennis-stage-backlit.jpg" alt="Dennis Buchleitner i modlys på scenen med åbne arme" loading="lazy" />
+            <figcaption>Live på scenen — nærvær, rytme og fuldt hus</figcaption>
+          </figure>
+          <figure class="stage-strip__card">
+            <img src="images/dennis-tv-ordet.jpg" alt="Dennis Buchleitner i TV-studiet til Ordet er mit" loading="lazy" />
+            <figcaption>Gæst &amp; ordkunstner i “Ordet er mit”</figcaption>
+          </figure>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials reveal">
+          <div class="testimonials__head">
+            <span class="mono-label">DET SIGER RUMMET // ANERKENDELSE</span>
+            <h3 class="testimonials__title">Stemningen, der bliver hængende <em>efter dagen</em>.</h3>
+          </div>
+
+          <div class="testimonials__grid">
+            <blockquote class="quote-card">
+              <p>“Det var den første strategidag i ti år, hvor ingen kiggede på deres telefon. Vi gik derfra med et fælles sprog — og et digt, der stadig hænger ved kaffemaskinen.”</p>
+              <footer>
+                <strong>Direktør, Dansk Tech-virksomhed</strong>
+                <span>Heldag-workshop for hele organisationen</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card">
+              <p>“Dennis har en sjælden evne til at sige de ting, alle tænker, på en måde der både får salen til at grine og bliver helt stille bagefter. Det skabte ægte ejerskab.”</p>
+              <footer>
+                <strong>HR- &amp; Kulturdirektør</strong>
+                <span>Værdiforankring &amp; Spoken Word</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card">
+              <p>“Som sparringspartner på min åbningstale fandt Dennis frem til det, jeg faktisk mente — ikke bare det, jeg plejede at sige. Den bedste tale, jeg nogensinde har holdt.”</p>
+              <footer>
+                <strong>Administrerende Direktør</strong>
+                <span>CEO’ens Hemmelige Taleskriver</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKTION 6: KONTAKT & BOOKING — FOOTER CTA (DARK OBSIDIAN)
+         ========================================================= -->
+    <section id="kontakt" class="section section--dark contact-section">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="mono-label mono-label--gold">06 // LAD OS SKABE NOGET ÆGTE</span>
+          <h2 class="display-h2">
+            Er I klar til at finde ind til jeres egen <em class="text-gold">sjæl</em>?
+          </h2>
+          <p class="contact-copy__lead">
+            Når I slipper poeten løs, opdager I, at de stærkeste værdier allerede findes i jeres medarbejdere. De mangler bare det rette sprog.
+          </p>
+          <p class="contact-copy__sub">
+            Skriv et par linjer om jeres organisation, en kommende strategidag eller en tale, der skal sidde lige i skabet — så tager vi en uforpligtende snak over en kop kaffe.
+          </p>
+
+          <div class="contact-meta">
+            <div>
+              <span class="mono-tag mono-tag--gold">FORMATER</span>
+              <p>Fysiske workshops · Spoken Word · Hemmelig taleskrivning</p>
+            </div>
+            <div>
+              <span class="mono-tag mono-tag--gold">SPROG &amp; RÆKKEVIDDE</span>
+              <p>Hele Danmark &amp; internationalt — på dansk og engelsk</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" style="--delay: 0.12s" novalidate>
+          <div class="form-group">
+            <label class="form-label">Hvad drømmer I om?</label>
+            <div class="chip-group" id="interestChips">
+              <button type="button" class="chip is-selected" data-value="Workshop for hele organisationen">Workshop for hele organisationen</button>
+              <button type="button" class="chip" data-value="Spoken Word Poesi">Spoken Word Poesi</button>
+              <button type="button" class="chip" data-value="CEO'ens Hemmelige Taleskriver">CEO’ens Hemmelige Taleskriver</button>
+              <button type="button" class="chip" data-value="Uforpligtende kaffe">Uforpligtende kaffe</button>
+            </div>
+            <input type="hidden" name="service" id="selectedService" value="Workshop for hele organisationen" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Navn</label>
+              <input type="text" id="name" name="name" placeholder="Dit fulde navn" required />
+            </div>
+            <div class="form-group">
+              <label for="company" class="form-label">Virksomhed / Organisation</label>
+              <input type="text" id="company" name="company" placeholder="Hvor arbejder du?" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="navn@virksomhed.dk" required />
+            </div>
+            <div class="form-group">
+              <label for="language" class="form-label">Foretrukket sprog</label>
+              <select id="language" name="language">
+                <option value="Dansk">Dansk</option>
+                <option value="Engelsk">Engelsk</option>
+                <option value="Begge / Internationalt team">Begge / Internationalt team</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">Besked</label>
+            <textarea id="message" name="message" rows="4" placeholder="Fortæl kort om jeres dag, jeres mennesker eller den udfordring I står overfor..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--gold btn--lg btn--full magnetic">
+            <span>Skriv til Dennis — Lad os skabe noget uforglemmeligt</span>
+            <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="form-success" id="formSuccess" hidden>
+            <span class="mono-tag mono-tag--gold">TAK FOR DIN BESKED</span>
+            <h4>Ordene er på vej til Dennis.</h4>
+            <p>Vi vender tilbage inden for 24 timer — helt uden automatiserede klichéer.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section--dark">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__name">Dennis Von Buchleitner Johansen</span>
+        <p>Poet · Kulturbygger · Workshop-holder · CEO’ens Hemmelige Taleskriver</p>
+      </div>
+
+      <div class="site-footer__links">
+        <a href="#kernen">Kernen</a>
+        <a href="#vaerktoejerne">Værktøjerne</a>
+        <a href="#beviset">Beviset</a>
+        <a href="#manifestet">Manifestet</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+
+      <div class="site-footer__copy">
+        <span>© <span id="year">2026</span> Dennis Buchleitner</span>
+        <span class="site-footer__dot">·</span>
+        <span>Skabt med hjerte, humor &amp; menneskelighed</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
