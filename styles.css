@@ -765,6 +765,140 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
+   FEATURED LIVE STAGE SECTION (RIGHT AFTER HERO)
+   ========================================================================== */
+.live-stage-section {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.sparrow-theater {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 28px;
+  align-items: stretch;
+  background: var(--bg-obsidian);
+  border: 1px solid rgba(217, 160, 78, 0.34);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 38px 90px -28px rgba(0, 0, 0, 0.85);
+  margin-bottom: 28px;
+}
+
+.sparrow-theater__video {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-dark);
+}
+
+.sparrow-theater__info {
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  background: radial-gradient(circle at top right, rgba(217, 160, 78, 0.1), transparent 60%);
+}
+
+.sparrow-theater__info h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  line-height: 1.06;
+  margin: 0;
+  color: var(--ink-light);
+}
+
+.sparrow-theater__info h3 em {
+  color: var(--gold-bright);
+}
+
+.sparrow-theater__info p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-light-muted);
+}
+
+.sparrow-theater__info strong {
+  color: var(--ink-light);
+}
+
+.sparrow-theater__li-quote {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(246, 241, 233, 0.035);
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--ink-light);
+}
+
+.sparrow-theater__li-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.sparrow-theater__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.sparrow-theater__more {
+  font-size: 0.82rem;
+  color: var(--ink-light-muted);
+  border-bottom: 1px solid var(--border-dark-strong);
+  padding-bottom: 2px;
+}
+
+.sparrow-theater__more:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.video-gallery--top .video-card {
+  background: var(--bg-obsidian);
+  border-color: var(--border-dark);
+}
+
+/* LinkedIn Proof Card inside Case 01 */
+.linkedin-case-card {
+  background: var(--bg-obsidian);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(217, 160, 78, 0.3);
+  box-shadow: 0 30px 68px -28px rgba(21, 19, 17, 0.4);
+}
+
+.linkedin-case-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.linkedin-case-card__top a:hover {
+  color: var(--gold-bright);
+}
+
+.linkedin-case-card img {
+  width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
    SEKTION 1: KERNEN & BUZZWORD TRANSLATOR
    ========================================================================== */
 .section-header {
@@ -2358,6 +2492,7 @@ button, input, textarea, select {
   }
 
   .hero__grid,
+  .sparrow-theater,
   .kernen__grid,
   .section-header--split,
   .services-grid,
@@ -2373,6 +2508,11 @@ button, input, textarea, select {
   .faq-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .sparrow-theater__video {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-dark);
   }
 
   .hero__frame {
