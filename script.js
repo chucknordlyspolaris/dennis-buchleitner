@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initMobileMenu();
   initContactForm();
+  initShowreelModal();
 });
 
 /* 0. Hydrate Editable Content from content.json (Pages CMS) */
@@ -570,4 +571,35 @@ function initContactForm() {
       }
     });
   }
+}
+
+/* 12. Hero Showreel Video Lightbox Modal */
+function initShowreelModal() {
+  const openBtn = document.getElementById('openShowreelBtn');
+  const modal = document.getElementById('videoModal');
+  const backdrop = document.getElementById('closeVideoModal');
+  const closeBtn = document.getElementById('closeVideoModalBtn');
+  const player = document.getElementById('modalVideoPlayer');
+  if (!openBtn || !modal || !player) return;
+
+  const open = () => {
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    player.play().catch(() => {});
+  };
+
+  const close = () => {
+    player.pause();
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  openBtn.addEventListener('click', open);
+  if (backdrop) backdrop.addEventListener('click', close);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
 }
