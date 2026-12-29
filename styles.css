@@ -1671,6 +1671,8 @@ button, input, textarea, select {
   background: #000;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
 }
 
 .video-card__media video,
