@@ -1,0 +1,89 @@
+{
+  "site": {
+    "brandName": "Dennis Buchleitner",
+    "fullName": "Dennis Von Buchleitner Johansen",
+    "tagline": "Poet · Kulturbygger · Workshop-holder · CEO’ens Hemmelige Taleskriver",
+    "contactEmail": "dennis@buchleitner.dk",
+    "headerCta": "Tjek dato & book",
+    "floatingCta": "Book uforpligtende sparring"
+  },
+  "hero": {
+    "eyebrow": "WORKSHOPS · SPOKEN WORD · CEO’ENS HEMMELIGE TALESKRIVER",
+    "line1": "Hvis jeres vision",
+    "line2Before": "ikke giver ",
+    "line2Highlight": "gåsehud",
+    "line2After": ",",
+    "line3": "er den bare en PDF.",
+    "subtitle": "Hvad sker der, når bestyrelseslokalet møder poesien? <strong>Dennis Buchleitner</strong> er den menneskelige poet og kulturbygger, der tager jeres strategipapirer og forvandler dem til emotionel slagkraft — så hele organisationen kan mærke retningen, og verden udenfor forstår, hvorfor I findes.",
+    "primaryCta": "Lad os finde jeres sjæl",
+    "secondaryCta": "Se modgiften til corporate klichéer",
+    "heroImage": "images/dennis-hero-stage.webp",
+    "floatingLocation": "KØBENHAVN · HELE DK",
+    "floatingQuote": "“Nemt at elske, svært at forklare — indtil ordene rammer rent.”",
+    "stats": [
+      { "value": "15+ år", "label": "på scenen & i erhvervslivet" },
+      { "value": "300+ shows", "label": "& workshops for 15–500+" },
+      { "value": "DA / EN", "label": "dansk & internationalt" }
+    ]
+  },
+  "kernen": {
+    "lead": "Virksomheder er bygget af mennesker. Det skal sproget også være.",
+    "pullquote": "“Kultur bygges ikke på en strategidag i bestyrelsen. Den bygges, når medarbejderne selv får sprog for den.”",
+    "photo": "images/dennis-library-bw.jpg",
+    "photoCaption": "Fra støvede strategipapirer til levende fælles ejerskab."
+  },
+  "testimonials": [
+    {
+      "quote": "“Det var den første strategidag i ti år, hvor ingen kiggede på deres telefon. Vi gik derfra med et fælles sprog — og et digt, der stadig hænger ved kaffemaskinen.”",
+      "author": "Direktør, Dansk Tech-virksomhed",
+      "context": "Heldag-workshop for hele organisationen"
+    },
+    {
+      "quote": "“Dennis har en sjælden evne til at sige de ting, alle tænker, på en måde der både får salen til at grine og blive helt stille bagefter. Det skabte ægte ejerskab.”",
+      "author": "HR- & Kulturdirektør",
+      "context": "Værdiforankring & Spoken Word"
+    },
+    {
+      "quote": "“Som sparringspartner på min åbningstale fandt Dennis frem til det, jeg faktisk mente — ikke bare det, jeg plejede at sige. Den bedste tale, jeg nogensinde har holdt.”",
+      "author": "Administrerende Direktør",
+      "context": "CEO’ens Hemmelige Taleskriver"
+    }
+  ],
+  "about": {
+    "portraitImage": "images/dennis-portrait-blue-hd.jpg",
+    "yearsExperience": 15,
+    "showsCount": 300,
+    "lead": "Dennis Von Buchleitner Johansen forener scenekunstnerens nærvær med strategens skarpe øre for det, der faktisk samler mennesker.",
+    "galleryLeftImage": "images/dennis-stage-backlit.jpg",
+    "galleryLeftCaption": "Live på scenen — nærvær, rytme og fuldt hus",
+    "galleryRightImage": "images/dennis-tv-ordet.jpg",
+    "galleryRightCaption": "Gæst & ordkunstner i “Ordet er mit”"
+  },
+  "faq": [
+    {
+      "question": "Skal vores medarbejdere være “kreative” eller læse digte højt foran hinanden?",
+      "answer": "Nej! Ingen bliver nogensinde sat på spot eller tvunget til at være “kunstnerisk”. Øvelserne er konkrete, underholdende og designet så alle — også den mest skeptiske økonom eller ingeniør — føler sig trygge og ender med at bidrage."
+    },
+    {
+      "question": "Hvor mange deltagere kan være med — og hvor lang tid tager det?",
+      "answer": "Alt fra en intim ledergruppe på 12 personer til hele organisationen på 500+ i en konferencesal. Formaterne spænder fra 45 minutters energisk spoken word-indslag til en halv eller hel strategidag med workshops."
+    },
+    {
+      "question": "Kan det hele afholdes på engelsk for internationale teams?",
+      "answer": "Ja. Dennis optræder, faciliterer workshops og skriver både spoken word og ledertaler flydende på både dansk og engelsk."
+    },
+    {
+      "question": "Hvordan foregår “CEO’ens Hemmelige Taleskriver” i praksis?",
+      "answer": "100 % fortroligt. Vi starter med en skarp 1:1-samtale, hvor vi finder kernen i det, du vil have rummet til at mærke. Derefter skriver Dennis udkastet i din naturlige stemme — og finpudser rytme, pauser og humor sammen med dig."
+    },
+    {
+      "question": "Hvad er næste skridt, hvis vi vil undersøge dato og pris?",
+      "answer": "Send tre linjer i formularen nedenfor. Inden for 24 timer foreslår vi en uforpligtende 20-minutters snak, og bagefter får I et konkret, skræddersyet oplæg med fast pris."
+    }
+  ],
+  "contact": {
+    "lead": "Menneskelighed, humor og passion kan ikke prompt-genereres. De stærkeste værdier findes allerede i jeres medarbejdere — de mangler bare det rette sprog.",
+    "submitButton": "Skriv til Dennis — Lad os skabe noget uforglemmeligt",
+    "reassure": "Svar inden for 24 timer · 100 % uforpligtende · Dansk & engelsk"
+  }
+}
