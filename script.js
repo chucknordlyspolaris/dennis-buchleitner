@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DENNIS BUCHLEITNER — INTERACTIVE MOTION & EDITORIAL BEHAVIOR
+   DENNIS BUCHLEITNER — INTERACTIVE MOTION & CONVERSION UX (V2)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,15 +11,18 @@ document.addEventListener('DOMContentLoaded', () => {
   initKineticQuote();
   initParallax();
   initBuzzwordTranslator();
+  initStageVerseReader();
   initCounters();
   initMobileMenu();
   initContactForm();
 });
 
-/* 1. Scroll Progress Bar & Sticky Header */
+/* 1. Scroll Progress Bar, Sticky Header & Floating Booking Pill */
 function initScrollProgressAndHeader() {
   const bar = document.getElementById('scrollProgress');
   const header = document.getElementById('siteHeader');
+  const floatingBook = document.getElementById('floatingBook');
+  const contactSection = document.getElementById('kontakt');
 
   const onScroll = () => {
     const scrollTop = window.scrollY;
@@ -28,6 +31,12 @@ function initScrollProgressAndHeader() {
 
     if (bar) bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
     if (header) header.classList.toggle('is-scrolled', scrollTop > 36);
+
+    if (floatingBook && contactSection) {
+      const contactTop = contactSection.getBoundingClientRect().top;
+      const showPill = scrollTop > window.innerHeight * 0.75 && contactTop > window.innerHeight * 0.65;
+      floatingBook.classList.toggle('is-visible', showPill);
+    }
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -101,7 +110,7 @@ function initMagneticButtons() {
       const rect = btn.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.16}px, ${y * 0.22}px)`;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
     });
 
     btn.addEventListener('mouseleave', () => {
@@ -142,7 +151,6 @@ function initKineticQuote() {
   const update = () => {
     const rect = container.getBoundingClientRect();
     const vh = window.innerHeight;
-    // Progress from 0 when entering lower viewport to 1 when upper-mid viewport
     const progress = (vh * 0.82 - rect.top) / (vh * 0.65);
 
     lines.forEach((line, idx) => {
@@ -193,6 +201,10 @@ function initBuzzwordTranslator() {
     synergi: {
       pdf: '“Vi skaber tværorganisatorisk synergi ved at nedbryde siloer og aktivere kollektive kompetencer i kerneforretningen.”',
       poem: '“Ingen vinder alene på tredje sal.<br />Når vi deler kaffen og tvivlen ved samme bord,<br />bliver én plus én pludselig til et kor.”'
+    },
+    opfindsomhed: {
+      pdf: '“Efter fusionen implementerer vi opfindsomhed som strategisk kerneværdi med henblik på kulturel konsolidering.”',
+      poem: '“To stolte skibe med hver deres kort<br />bygger ikke én ny båd af kompromiser —<br />de opfinder en kurs, ingen før har sejlet.”'
     }
   };
 
@@ -224,7 +236,111 @@ function initBuzzwordTranslator() {
   });
 }
 
-/* 8. Animated Stat Counters */
+/* 8. Interactive Live Spoken Word Stage Reader */
+function initStageVerseReader() {
+  const pieces = {
+    strategidag: {
+      tag: 'LIVE EKSEMPEL // STRATEGI',
+      lines: [
+        'Vi har slidt ordene op i PowerPoint,',
+        'hængt “agilitet” op ved kaffemaskinen som pynt,',
+        'men en virksomhed er aldrig et regneark i jakkesæt —',
+        'den er lyden af stolen, der skubbes ind, når nogen lytter rigtigt,',
+        'og modet til at sige højt, hvad vi egentlig bygger sammen.'
+      ]
+    },
+    sparrow: {
+      tag: 'CASE // SPARROW MICROCHIPS',
+      lines: [
+        'Vi bygger brikker så små, at øjet må give op,',
+        'men drømmen bag skærmene er alt andet end lille.',
+        'Klokken otte ved kaffen opstår de skæve idéer,',
+        'hvor nørderi bliver til stolthed og fremtid —',
+        'og silicium pludselig får sit helt eget hjerte.'
+      ]
+    },
+    fusion: {
+      tag: 'CASE // FAGFORENINGS-FUSION',
+      lines: [
+        'Der var engang to stolte huse på hver sin side af gaden,',
+        'begge med sange i væggene og kampe i ryggen.',
+        'Ingen bad dem glemme, hvor de kom fra —',
+        'for opfindsomhed handler ikke om at slette historien,',
+        'men om at skrive næste kapitel med dobbelt så mange stemmer.'
+      ]
+    }
+  };
+
+  const buttons = document.querySelectorAll('.piece-btn');
+  const stage = document.getElementById('verseStage');
+  const tagEl = document.getElementById('pieceTag');
+  const playBtn = document.getElementById('playRhythmBtn');
+  const playLabel = document.getElementById('playRhythmLabel');
+  if (!stage || !playBtn) return;
+
+  let timer = null;
+  let currentIndex = 0;
+
+  const stopPlayback = () => {
+    if (timer) clearInterval(timer);
+    timer = null;
+    playBtn.classList.remove('is-playing');
+    if (playLabel) playLabel.textContent = 'Afspil rytme';
+  };
+
+  const renderPiece = (key) => {
+    stopPlayback();
+    const piece = pieces[key];
+    if (!piece) return;
+    if (tagEl) tagEl.textContent = piece.tag;
+    stage.innerHTML = piece.lines
+      .map((line, i) => `<p class="verse-line${i === 0 ? ' is-active' : ''}">${line}</p>`)
+      .join('');
+    currentIndex = 0;
+  };
+
+  const stepLine = () => {
+    const lineEls = Array.from(stage.querySelectorAll('.verse-line'));
+    if (!lineEls.length) return;
+    lineEls.forEach((el, idx) => {
+      el.classList.toggle('is-active', idx === currentIndex);
+      el.classList.toggle('is-done', idx < currentIndex);
+    });
+    currentIndex += 1;
+    if (currentIndex >= lineEls.length) {
+      setTimeout(() => {
+        stopPlayback();
+        currentIndex = 0;
+      }, 1800);
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      renderPiece(btn.dataset.piece);
+    });
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (timer) {
+      stopPlayback();
+      return;
+    }
+    currentIndex = 0;
+    playBtn.classList.add('is-playing');
+    if (playLabel) playLabel.textContent = 'Stop rytme';
+    stepLine();
+    timer = setInterval(stepLine, 1750);
+  });
+}
+
+/* 9. Animated Stat Counters */
 function initCounters() {
   const counters = document.querySelectorAll('[data-count]');
   if (!counters.length || !('IntersectionObserver' in window)) return;
@@ -254,7 +370,7 @@ function initCounters() {
   counters.forEach((el) => observer.observe(el));
 }
 
-/* 9. Mobile Menu */
+/* 10. Mobile Menu */
 function initMobileMenu() {
   const toggle = document.getElementById('menuToggle');
   const menu = document.getElementById('mobileMenu');
@@ -277,7 +393,7 @@ function initMobileMenu() {
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
 }
 
-/* 10. Interactive Booking Form + Service Preselect */
+/* 11. Interactive Booking Form + Service Preselect */
 function initContactForm() {
   const chips = document.querySelectorAll('#interestChips .chip');
   const hiddenInput = document.getElementById('selectedService');
@@ -286,8 +402,7 @@ function initContactForm() {
 
   const selectChip = (value) => {
     chips.forEach((c) => {
-      const match = c.dataset.value === value;
-      c.classList.toggle('is-selected', match);
+      c.classList.toggle('is-selected', c.dataset.value === value);
     });
     if (hiddenInput) hiddenInput.value = value;
   };
@@ -296,7 +411,6 @@ function initContactForm() {
     chip.addEventListener('click', () => selectChip(chip.dataset.value));
   });
 
-  // Service card deep-links preselect the matching interest chip
   document.querySelectorAll('[data-preselect]').forEach((link) => {
     link.addEventListener('click', () => {
       selectChip(link.dataset.preselect);
