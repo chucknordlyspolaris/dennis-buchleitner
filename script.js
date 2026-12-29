@@ -276,6 +276,7 @@ function initStageVerseReader() {
   const tagEl = document.getElementById('pieceTag');
   const playBtn = document.getElementById('playRhythmBtn');
   const playLabel = document.getElementById('playRhythmLabel');
+  const playIcon = playBtn ? playBtn.querySelector('.play-rhythm-btn__icon') : null;
   if (!stage || !playBtn) return;
 
   let timer = null;
@@ -286,6 +287,7 @@ function initStageVerseReader() {
     timer = null;
     playBtn.classList.remove('is-playing');
     if (playLabel) playLabel.textContent = 'Afspil rytme';
+    if (playIcon) playIcon.textContent = '▶';
   };
 
   const renderPiece = (key) => {
@@ -335,6 +337,7 @@ function initStageVerseReader() {
     currentIndex = 0;
     playBtn.classList.add('is-playing');
     if (playLabel) playLabel.textContent = 'Stop rytme';
+    if (playIcon) playIcon.textContent = '■';
     stepLine();
     timer = setInterval(stepLine, 1750);
   });
