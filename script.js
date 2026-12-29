@@ -3,6 +3,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadCmsContent();
   initScrollProgressAndHeader();
   initNavScrollSpy();
   initCursorSpotlight();
@@ -16,6 +17,139 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initContactForm();
 });
+
+/* 0. Hydrate Editable Content from content.json (Pages CMS) */
+async function loadCmsContent() {
+  try {
+    const res = await fetch('content.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    const setText = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && val !== undefined && val !== null) el.textContent = val;
+    };
+    const setHtml = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && val !== undefined && val !== null) el.innerHTML = val;
+    };
+    const setSrc = (sel, val) => {
+      const el = document.querySelector(sel);
+      if (el && val) el.src = val;
+    };
+
+    if (data.site) {
+      setText('.site-header .brand__name', data.site.brandName);
+      setText('.site-footer .brand__name', data.site.fullName);
+      setText('.site-footer__brand p', data.site.tagline);
+      setText('.header-actions .btn--gold', data.site.headerCta);
+      setText('.floating-book__text', data.site.floatingCta);
+      window.__DENNIS_EMAIL__ = data.site.contactEmail || 'dennis@buchleitner.dk';
+    }
+
+    if (data.hero) {
+      setText('.hero .eyebrow span:last-child', data.hero.eyebrow);
+      const lines = document.querySelectorAll('.hero__title .line-reveal');
+      if (lines[0] && data.hero.line1) lines[0].textContent = data.hero.line1;
+      if (lines[1] && data.hero.line2Highlight) {
+        lines[1].innerHTML = `${data.hero.line2Before || ''}<em class="text-gold">${data.hero.line2Highlight}</em>${data.hero.line2After || ''}`;
+      }
+      if (lines[2] && data.hero.line3) lines[2].textContent = data.hero.line3;
+      setHtml('.hero__subtitle', data.hero.subtitle);
+      setText('.hero__ctas .btn--gold span', data.hero.primaryCta);
+      setText('.hero__ctas .btn--ghost span', data.hero.secondaryCta);
+      setSrc('.hero__img', data.hero.heroImage);
+      setText('.hero__floating-top .mono-tag:last-child', data.hero.floatingLocation);
+      setText('.hero__floating-quote', data.hero.floatingQuote);
+
+      if (Array.isArray(data.hero.stats)) {
+        const statEls = document.querySelectorAll('.hero__proof .hero__stat-mini');
+        data.hero.stats.forEach((st, i) => {
+          if (!statEls[i]) return;
+          const strong = statEls[i].querySelector('strong');
+          const span = statEls[i].querySelector('span');
+          if (strong && st.value) strong.textContent = st.value;
+          if (span && st.label) span.textContent = st.label;
+        });
+      }
+    }
+
+    if (data.kernen) {
+      setText('#kernen .lead-p', data.kernen.lead);
+      setText('#kernen .inline-pullquote', data.kernen.pullquote);
+      setSrc('#kernen .editorial-figure img', data.kernen.photo);
+      setText('#kernen .editorial-figure__caption span:last-child', data.kernen.photoCaption);
+    }
+
+    if (data.about) {
+      setSrc('.about-portrait__frame img', data.about.portraitImage);
+      setText('#om-dennis .lead-p', data.about.lead);
+      const statNums = document.querySelectorAll('#om-dennis .stat-box__num[data-count]');
+      if (statNums[0] && data.about.yearsExperience) {
+        statNums[0].dataset.count = data.about.yearsExperience;
+        statNums[0].textContent = data.about.yearsExperience;
+      }
+      if (statNums[1] && data.about.showsCount) {
+        statNums[1].dataset.count = data.about.showsCount;
+        statNums[1].textContent = data.about.showsCount;
+      }
+      const stripCards = document.querySelectorAll('.stage-strip__card');
+      if (stripCards[0]) {
+        const img = stripCards[0].querySelector('img');
+        const cap = stripCards[0].querySelector('figcaption');
+        if (img && data.about.galleryLeftImage) img.src = data.about.galleryLeftImage;
+        if (cap && data.about.galleryLeftCaption) cap.textContent = data.about.galleryLeftCaption;
+      }
+      if (stripCards[1]) {
+        const img = stripCards[1].querySelector('img');
+        const cap = stripCards[1].querySelector('figcaption');
+        if (img && data.about.galleryRightImage) img.src = data.about.galleryRightImage;
+        if (cap && data.about.galleryRightCaption) cap.textContent = data.about.galleryRightCaption;
+      }
+    }
+
+    if (Array.isArray(data.testimonials) && data.testimonials.length) {
+      const grid = document.querySelector('.testimonials__grid');
+      if (grid) {
+        grid.innerHTML = data.testimonials
+          .map(
+            (t) => `
+            <blockquote class="quote-card">
+              <p>${t.quote}</p>
+              <footer>
+                <strong>${t.author}</strong>
+                <span>${t.context}</span>
+              </footer>
+            </blockquote>`
+          )
+          .join('');
+      }
+    }
+
+    if (Array.isArray(data.faq) && data.faq.length) {
+      const list = document.querySelector('.faq-list');
+      if (list) {
+        list.innerHTML = data.faq
+          .map(
+            (item, idx) => `
+            <details class="faq-item"${idx === 0 ? ' open' : ''}>
+              <summary>${item.question}</summary>
+              <p>${item.answer}</p>
+            </details>`
+          )
+          .join('');
+      }
+    }
+
+    if (data.contact) {
+      setText('.contact-copy__lead', data.contact.lead);
+      setText('#contactForm button[type="submit"] span', data.contact.submitButton);
+      setText('.form-reassure', data.contact.reassure);
+    }
+  } catch (err) {
+    // Fallback gracefully to static HTML
+  }
+}
 
 /* 1. Scroll Progress Bar, Sticky Header & Floating Booking Pill */
 function initScrollProgressAndHeader() {
