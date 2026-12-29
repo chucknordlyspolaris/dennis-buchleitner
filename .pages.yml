@@ -1,0 +1,172 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: website
+    label: Rediger Hjemmeside (buchleitner.dk)
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: site
+        label: Generelt & Kontakt-email
+        type: object
+        fields:
+          - name: brandName
+            label: Navn i topmenu
+            type: string
+          - name: fullName
+            label: Fuldt navn i footer
+            type: string
+          - name: tagline
+            label: Undertitel i footer
+            type: string
+          - name: contactEmail
+            label: E-mail til forespørgsler
+            type: string
+          - name: headerCta
+            label: Knap i topmenu
+            type: string
+          - name: floatingCta
+            label: Flydende booking-knap
+            type: string
+
+      - name: hero
+        label: Forside (Hero)
+        type: object
+        fields:
+          - name: eyebrow
+            label: Lille tekst over overskrift
+            type: string
+          - name: line1
+            label: Overskrift linje 1
+            type: string
+          - name: line2Before
+            label: Overskrift linje 2 (før guld-ord)
+            type: string
+          - name: line2Highlight
+            label: Overskrift linje 2 (guld-ord i kursiv)
+            type: string
+          - name: line2After
+            label: Overskrift linje 2 (efter guld-ord)
+            type: string
+          - name: line3
+            label: Overskrift linje 3
+            type: string
+          - name: subtitle
+            label: Undertekst (HTML <strong> tilladt)
+            type: text
+          - name: primaryCta
+            label: Primær knap
+            type: string
+          - name: secondaryCta
+            label: Sekundær knap
+            type: string
+          - name: heroImage
+            label: Forsidebillede
+            type: image
+          - name: floatingLocation
+            label: Lokation på billedkort
+            type: string
+          - name: floatingQuote
+            label: Citat på billedkort
+            type: string
+          - name: stats
+            label: Nøgletal under knapper (3 stk.)
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Tal / Værdi
+                type: string
+              - name: label
+                label: Beskrivelse
+                type: string
+
+      - name: kernen
+        label: Sektion 1 — Kernen
+        type: object
+        fields:
+          - name: lead
+            label: Indledende linje
+            type: string
+          - name: pullquote
+            label: Fremhævet citat
+            type: text
+          - name: photo
+            label: Billede ved Kernen
+            type: image
+          - name: photoCaption
+            label: Billedtekst
+            type: string
+
+      - name: about
+        label: Om Dennis & Galleri
+        type: object
+        fields:
+          - name: portraitImage
+            label: Portrætbillede
+            type: image
+          - name: yearsExperience
+            label: Antal års erfaring
+            type: number
+          - name: showsCount
+            label: Antal shows
+            type: number
+          - name: lead
+            label: Kort introduktion
+            type: text
+          - name: galleryLeftImage
+            label: Galleribillede (venstre)
+            type: image
+          - name: galleryLeftCaption
+            label: Billedtekst (venstre)
+            type: string
+          - name: galleryRightImage
+            label: Galleribillede (højre)
+            type: image
+          - name: galleryRightCaption
+            label: Billedtekst (højre)
+            type: string
+
+      - name: testimonials
+        label: Testimonials / Anbefalinger
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Citat
+            type: text
+          - name: author
+            label: Navn / Titel
+            type: string
+          - name: context
+            label: Sammenhæng (f.eks. Workshop / Taleskrivning)
+            type: string
+
+      - name: faq
+        label: Ofte stillede spørgsmål (FAQ)
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Spørgsmål
+            type: string
+          - name: answer
+            label: Svar
+            type: text
+
+      - name: contact
+        label: Kontakt & Booking
+        type: object
+        fields:
+          - name: lead
+            label: Indledning
+            type: text
+          - name: submitButton
+            label: Tekst på send-knap
+            type: string
+          - name: reassure
+            label: Tryghedslinje under knap
+            type: string
