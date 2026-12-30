@@ -1,10 +1,10 @@
 {
   "site": {
     "brandName": "Dennis Buchleitner",
-    "fullName": "Dennis Buchleitner Johansen",
+    "fullName": "Dennis Von Buchleitner Johansen",
     "tagline": "Poet · Kulturbygger · Workshop-holder · CEO’ens Hemmelige Taleskriver",
     "contactEmail": "dennis@buchleitner.dk",
-    "headerCta": "Find dato & book",
+    "headerCta": "Tjek dato & book",
     "floatingCta": "Book uforpligtende sparring"
   },
   "hero": {
@@ -13,7 +13,7 @@
     "line2Before": "ikke giver ",
     "line2Highlight": "gåsehud",
     "line2After": ",",
-    "line3": "mangler den det vigtigste",
+    "line3": "er den bare en PDF.",
     "subtitle": "Hvad sker der, når bestyrelseslokalet møder poesien? <strong>Dennis Buchleitner</strong> er den menneskelige poet og kulturbygger, der tager jeres strategipapirer og forvandler dem til emotionel slagkraft — så hele organisationen kan mærke retningen, og verden udenfor forstår, hvorfor I findes.",
     "primaryCta": "Lad os finde jeres sjæl",
     "secondaryCta": "Se modgiften til corporate klichéer",
@@ -21,24 +21,15 @@
     "floatingLocation": "KØBENHAVN · HELE DK",
     "floatingQuote": "“Nemt at elske, svært at forklare — indtil ordene rammer rent.”",
     "stats": [
-      {
-        "value": "15+ år",
-        "label": "på scenen & i erhvervslivet"
-      },
-      {
-        "value": "300+ shows",
-        "label": "& workshops for 15–500+"
-      },
-      {
-        "value": "DA / EN",
-        "label": "dansk & internationalt"
-      }
+      { "value": "15+ år", "label": "på scenen & i erhvervslivet" },
+      { "value": "300+ shows", "label": "& workshops for 15–500+" },
+      { "value": "DA / EN", "label": "dansk & internationalt" }
     ]
   },
   "kernen": {
     "lead": "Virksomheder er bygget af mennesker. Det skal sproget også være.",
-    "pullquote": "“Kultur skabes ikke på en strategidag i bestyrelsen. Den bygges, når medarbejderne selv får sprog for den.”",
-    "photo": "images/dennis-library-bw.jpg",
+    "pullquote": "“Kultur bygges ikke på en strategidag i bestyrelsen. Den bygges, når medarbejderne selv får sprog for den.”",
+    "photo": "images/editorial-poetry-boardroom.jpg",
     "photoCaption": "Fra støvede strategipapirer til levende fælles ejerskab."
   },
   "testimonials": [
@@ -62,7 +53,7 @@
     "portraitImage": "images/dennis-portrait-blue-hd.jpg",
     "yearsExperience": 15,
     "showsCount": 300,
-    "lead": "Dennis Buchleitner forener scenekunstnerens nærvær med retorikerens skarpe øre for det, der faktisk samler mennesker.",
+    "lead": "Dennis Von Buchleitner Johansen forener scenekunstnerens nærvær med strategens skarpe øre for det, der faktisk samler mennesker.",
     "galleryLeftImage": "images/dennis-stage-backlit.jpg",
     "galleryLeftCaption": "Live på scenen — nærvær, rytme og fuldt hus",
     "galleryRightImage": "images/dennis-tv-ordet.jpg",
@@ -71,11 +62,11 @@
   "faq": [
     {
       "question": "Skal vores medarbejdere være “kreative” eller læse digte højt foran hinanden?",
-      "answer": "Nej! Ingen bliver tvunget til at være “kunstnerisk”. Øvelserne er konkrete, underholdende og designet så alle — også den mest skeptiske økonom eller ingeniør — føler sig trygge og ender med at bidrage."
+      "answer": "Nej! Ingen bliver nogensinde sat på spot eller tvunget til at være “kunstnerisk”. Øvelserne er konkrete, underholdende og designet så alle — også den mest skeptiske økonom eller ingeniør — føler sig trygge og ender med at bidrage."
     },
     {
       "question": "Hvor mange deltagere kan være med — og hvor lang tid tager det?",
-      "answer": "Alt fra en håndfuld mennesker i en intim ledergruppe til hele organisationen på 500+ i en konferencesal. Formaterne spænder fra 45 minutters inspirerende og skræddersyede spoken word-indslag til en halv eller hel strategidag med workshops."
+      "answer": "Alt fra en intim ledergruppe på 12 personer til hele organisationen på 500+ i en konferencesal. Formaterne spænder fra 45 minutters energisk spoken word-indslag til en halv eller hel strategidag med workshops."
     },
     {
       "question": "Kan det hele afholdes på engelsk for internationale teams?",
