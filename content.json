@@ -9,14 +9,14 @@
   },
   "hero": {
     "eyebrow": "WORKSHOPS · SPOKEN WORD · CEO’ENS HEMMELIGE TALESKRIVER",
-    "line1": "Hvis jeres vision",
-    "line2Before": "ikke giver ",
-    "line2Highlight": "gåsehud",
+    "line1": "En strategi, ingen",
+    "line2Before": "kan mærke i ",
+    "line2Highlight": "maven",
     "line2After": ",",
-    "line3": "er den bare en PDF.",
-    "subtitle": "Hvad sker der, når bestyrelseslokalet møder poesien? <strong>Dennis Buchleitner</strong> er den menneskelige poet og kulturbygger, der tager jeres strategipapirer og forvandler dem til emotionel slagkraft — så hele organisationen kan mærke retningen, og verden udenfor forstår, hvorfor I findes.",
-    "primaryCta": "Lad os finde jeres sjæl",
-    "secondaryCta": "Se modgiften til corporate klichéer",
+    "line3": "er bare dyrt tapet.",
+    "subtitle": "Hvad sker der, når bestyrelseslokalet møder en levende stemme? <strong>Dennis Buchleitner</strong> tager jeres strategier og forvandler dem til noget, mennesker faktisk gider lytte til, grine af og samles om — både internt i organisationen og for verden udenfor.",
+    "primaryCta": "Skab noget, rummet husker",
+    "secondaryCta": "Test kliché-oversætteren",
     "heroImage": "images/dennis-hero-stage.webp",
     "floatingLocation": "KØBENHAVN · HELE DK",
     "floatingQuote": "“Nemt at elske, svært at forklare — indtil ordene rammer rent.”",
@@ -27,8 +27,8 @@
     ]
   },
   "kernen": {
-    "lead": "Virksomheder er bygget af mennesker. Det skal sproget også være.",
-    "pullquote": "“Kultur bygges ikke på en strategidag i bestyrelsen. Den bygges, når medarbejderne selv får sprog for den.”",
+    "lead": "Virksomheder består af mennesker. Det må godt kunne høres.",
+    "pullquote": "“Kultur opstår ikke på et bestyrelsesseminar. Den opstår, når medarbejderne selv får sprog for den.”",
     "photo": "images/editorial-poetry-boardroom.jpg",
     "photoCaption": "Fra støvede strategipapirer til levende fælles ejerskab."
   },
@@ -82,8 +82,8 @@
     }
   ],
   "contact": {
-    "lead": "Menneskelighed, humor og passion kan ikke prompt-genereres. De stærkeste værdier findes allerede i jeres medarbejdere — de mangler bare det rette sprog.",
-    "submitButton": "Skriv til Dennis — Lad os skabe noget uforglemmeligt",
+    "lead": "Menneskelighed, humor og ægte timing kan ikke prompt-genereres. De bedste formuleringer findes allerede i jeres medarbejdere — de mangler bare det rigtige rum at komme frem i.",
+    "submitButton": "Skriv til Dennis — Lad os skabe noget, der mærkes",
     "reassure": "Svar inden for 24 timer · 100 % uforpligtende · Dansk & engelsk"
   }
 }
