@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /rediger.html
+
+Sitemap: https://buchleitner.dk/sitemap.xml
