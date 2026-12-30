@@ -2095,7 +2095,7 @@ button, input, textarea, select {
 
 .stage-strip {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: clamp(56px, 7vw, 88px);
   align-items: stretch;
@@ -2107,7 +2107,7 @@ button, input, textarea, select {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-paper);
-  height: 400px;
+  height: 340px;
 }
 
 .stage-strip__card img {
