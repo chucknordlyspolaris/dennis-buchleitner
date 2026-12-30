@@ -46,6 +46,17 @@ async function loadCmsContent() {
       setText('.header-actions .btn--gold', data.site.headerCta);
       setText('.floating-book__text', data.site.floatingCta);
       window.__DENNIS_EMAIL__ = data.site.contactEmail || 'dennis@buchleitner.dk';
+      const email = window.__DENNIS_EMAIL__;
+      const directEl = document.getElementById('directEmailLink');
+      const footerEl = document.getElementById('footerEmailLink');
+      if (directEl) {
+        directEl.textContent = email;
+        directEl.href = `mailto:${email}?subject=${encodeURIComponent('Forespørgsel via buchleitner.dk')}`;
+      }
+      if (footerEl) {
+        footerEl.textContent = email;
+        footerEl.href = `mailto:${email}`;
+      }
     }
 
     if (data.hero) {
@@ -556,18 +567,76 @@ function initContactForm() {
   });
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
 
+      const targetEmail = window.__DENNIS_EMAIL__ || 'dennis@buchleitner.dk';
       const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.style.display = 'none';
-      if (successBox) {
-        successBox.hidden = false;
-        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const submitSpan = submitBtn ? submitBtn.querySelector('span') : null;
+      const originalBtnText = submitSpan ? submitSpan.textContent : '';
+      const errorBox = document.getElementById('formError');
+      const mailtoFallback = document.getElementById('mailtoFallbackLink');
+
+      const service = (document.getElementById('selectedService') || {}).value || 'Forespørgsel';
+      const name = (document.getElementById('name') || {}).value || '';
+      const company = (document.getElementById('company') || {}).value || '';
+      const email = (document.getElementById('email') || {}).value || '';
+      const groupSize = (document.getElementById('groupSize') || {}).value || '';
+      const language = (document.getElementById('language') || {}).value || '';
+      const message = (document.getElementById('message') || {}).value || '';
+
+      if (errorBox) errorBox.hidden = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitSpan) submitSpan.textContent = 'Sender til dennis@buchleitner.dk...';
+
+      const subject = `Ny forespørgsel fra buchleitner.dk — ${service} (${company})`;
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _replyto: email,
+            _template: 'table',
+            _captcha: 'false',
+            Ydelse: service,
+            Navn: name,
+            Virksomhed: company,
+            Email: email,
+            Deltagerantal: groupSize,
+            Sprog: language,
+            Besked: message
+          })
+        });
+
+        if (!res.ok) throw new Error('Afsendelse fejlede');
+
+        if (submitBtn) submitBtn.style.display = 'none';
+        if (successBox) {
+          successBox.hidden = false;
+          successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        form.reset();
+      } catch (err) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) submitSpan.textContent = originalBtnText;
+
+        const bodyText = `Ydelse: ${service}\nNavn: ${name}\nVirksomhed: ${company}\nE-mail: ${email}\nDeltagere: ${groupSize}\nSprog: ${language}\n\nBesked:\n${message}`;
+        if (mailtoFallback) {
+          mailtoFallback.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        }
+        if (errorBox) {
+          errorBox.hidden = false;
+          errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
     });
   }
