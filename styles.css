@@ -1304,6 +1304,171 @@ button, input, textarea, select {
   color: var(--ink-light);
 }
 
+.service-card__links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-card__sublink {
+  font-size: 0.8rem;
+  color: var(--ink-light-muted);
+  transition: color 0.2s ease;
+}
+
+.service-card__sublink:hover {
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   SEO SUBPAGES (taleskriver, workshops, poetry-slam, booking)
+   ========================================================================== */
+.subpage-hero {
+  padding-top: clamp(128px, 15vh, 168px);
+  padding-bottom: clamp(64px, 8vw, 96px);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-light-muted);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a:hover {
+  color: var(--gold-bright);
+}
+
+.subpage-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.8vw, 5rem);
+  line-height: 1.02;
+  margin: 0 0 24px;
+  max-width: 18ch;
+}
+
+.subpage-lead {
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+  color: var(--ink-light-muted);
+  max-width: 62ch;
+  margin: 0 0 34px;
+}
+
+.subpage-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.subpage-card-dark {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  border: 1px solid rgba(217, 160, 78, 0.32);
+  border-radius: var(--radius-lg);
+  padding: clamp(26px, 3.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.subpage-card-dark h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-list li {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.92rem;
+  color: var(--ink-light-muted);
+}
+
+.step-list strong {
+  color: var(--gold-bright);
+}
+
+.occasion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.occasion-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-paper);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.occasion-card h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  margin: 0 0 8px;
+  color: var(--ink-dark);
+}
+
+.occasion-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-dark-muted);
+}
+
+.spec-table {
+  margin-top: 28px;
+  border-top: 1px solid var(--border-paper);
+}
+
+.spec-table > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-paper);
+  font-size: 0.94rem;
+}
+
+.spec-table span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark-muted);
+  padding-top: 3px;
+}
+
+.spec-table strong {
+  font-weight: 500;
+  color: var(--ink-dark);
+}
+
+@media (max-width: 960px) {
+  .subpage-grid,
+  .occasion-grid,
+  .spec-table > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    SEKTION 3: 3-ACT WORKSHOP JOURNEY & LIVE VERSE READER
    ========================================================================== */
