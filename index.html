@@ -12,8 +12,9 @@
   <link rel="alternate" hreflang="da-DK" href="https://buchleitner.dk/" />
   <link rel="alternate" hreflang="x-default" href="https://buchleitner.dk/" />
 
-  <!-- Favicon & Theme -->
+  <!-- Favicon, Preload LCP & Theme -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" as="image" href="images/dennis-hero-stage.webp" fetchpriority="high" />
   <meta name="theme-color" content="#0c0b0a" />
 
   <!-- Open Graph (LinkedIn, Facebook, Slack, iMessage) -->
@@ -40,6 +41,13 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://buchleitner.dk/#website",
+        "url": "https://buchleitner.dk/",
+        "name": "Dennis Buchleitner — Taleskriver, Poetry Slam & Workshops",
+        "inLanguage": "da-DK"
+      },
+      {
         "@type": "Person",
         "@id": "https://buchleitner.dk/#person",
         "name": "Dennis Von Buchleitner Johansen",
@@ -47,6 +55,9 @@
         "url": "https://buchleitner.dk/",
         "email": "mailto:dennis@buchleitner.dk",
         "image": "https://buchleitner.dk/images/dennis-portrait-blue-hd.jpg",
+        "sameAs": [
+          "https://www.youtube.com/watch?v=9CbaAiXqG2Y"
+        ],
         "jobTitle": "Poet, Taleskriver, Workshop-holder & Kulturbygger",
         "description": "Dansk spoken word-poet, poetry slam-performer, kulturbygger og CEO'ens hemmelige taleskriver med over 15 års erfaring og 300+ shows på dansk og engelsk.",
         "knowsLanguage": ["da", "en"],
@@ -83,7 +94,21 @@
           "Spoken Word Poesi & Poetry Slam",
           "Taleskriver til direktører og ledere (CEO)",
           "Underholdning og indslag til strategidage og konferencer"
-        ]
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Ydelser fra Dennis Buchleitner",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workshop til strategidag & kulturbygning", "url": "https://buchleitner.dk/workshops.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Poetry Slam & Skræddersyet Spoken Word", "url": "https://buchleitner.dk/poetry-slam.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CEO’ens Hemmelige Taleskriver", "url": "https://buchleitner.dk/taleskriver.html" } }
+          ]
+        },
+        "review": {
+          "@type": "Review",
+          "author": { "@type": "Organization", "name": "Sparrow Quantum" },
+          "reviewBody": "Earlier this week, we invited Dennis to come and perform the poem for our Board, and we have to say, he did a truly amazing job."
+        }
       },
       {
         "@type": "VideoObject",
@@ -265,6 +290,7 @@
               class="hero__img"
               width="1536"
               height="2048"
+              fetchpriority="high"
             />
             <div class="hero__frame-vignette" aria-hidden="true"></div>
 
@@ -582,10 +608,13 @@
               <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
               <p>Demokratisk kulturbygning, massivt engagement og ægte ejerskab, fordi medarbejderne selv har skrevet værdierne.</p>
             </div>
-            <a href="#kontakt" class="service-card__link" data-preselect="Workshop for hele organisationen">
-              <span>Forespørg på workshop</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="service-card__links">
+              <a href="#kontakt" class="service-card__link" data-preselect="Workshop for hele organisationen">
+                <span>Forespørg på workshop</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="workshops.html" class="service-card__sublink">Læs mere om workshops →</a>
+            </div>
           </article>
 
           <!-- Service 2 -->
@@ -607,10 +636,13 @@
               <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
               <p>Et emotionelt impactfuldt budskab, der gør jer relaterbare for både medarbejdere, kunder og kommende talenter.</p>
             </div>
-            <a href="#kontakt" class="service-card__link" data-preselect="Spoken Word Poesi">
-              <span>Få jeres historie på vers</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="service-card__links">
+              <a href="#kontakt" class="service-card__link" data-preselect="Spoken Word Poesi">
+                <span>Få jeres historie på vers</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="poetry-slam.html" class="service-card__sublink">Se Poetry Slam &amp; Spoken Word →</a>
+            </div>
           </article>
 
           <!-- Service 3 -->
@@ -632,10 +664,13 @@
               <span class="mono-tag mono-tag--gold">EFFEKTEN</span>
               <p>Taler, der ikke bare informerer, men bevæger rummet og positionerer ledelsen som ægte, lyttende og visionær.</p>
             </div>
-            <a href="#kontakt" class="service-card__link" data-preselect="CEO'ens Hemmelige Taleskriver">
-              <span>Tal fortroligt med Dennis</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="service-card__links">
+              <a href="#kontakt" class="service-card__link" data-preselect="CEO'ens Hemmelige Taleskriver">
+                <span>Tal fortroligt med Dennis</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="taleskriver.html" class="service-card__sublink">Læs om fortrolig taleskrivning →</a>
+            </div>
           </article>
         </div>
       </div>
@@ -1215,12 +1250,11 @@
       </div>
 
       <div class="site-footer__links">
-        <a href="#kernen">Kernen</a>
-        <a href="#vaerktoejerne">Værktøjerne</a>
-        <a href="#forloebet">På dagen</a>
-        <a href="#beviset">Cases</a>
-        <a href="#spoergsmaal">FAQ</a>
-        <a href="#kontakt">Booking</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="poetry-slam.html">Poetry Slam</a>
+        <a href="taleskriver.html">Taleskriver</a>
+        <a href="booking.html">For Bureauer &amp; Booking</a>
+        <a href="#kontakt">Kontakt</a>
       </div>
 
       <div class="site-footer__copy">
